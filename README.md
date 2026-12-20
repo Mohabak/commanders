@@ -6,10 +6,10 @@ Presentation for our Operating Systems project (Tanta University, Computer Engin
 
 | Name | Part | Requirements |
 |---|---|---|
-| Mazen | Parser, `cd` and `exit` | 4 + parsing |
+| Mazen | Parser | parsing |
 | Ali | Pipes, `;` and `&&` | 5, 7 |
-| Robier | Single commands, redirection | 3, 6 |
+| Robier | Single commands, redirection, `cd` | 3, 6, 4 (`cd`) |
 | Khaled | Prompt and loop, connecting the parts | 1, 2 |
-| Mohab | GUI and test screenshots | 8 |
+| Mohab | GUI, `exit`, test screenshots | 8, 4 (`exit`) |
 
 Keys: → / ← to move, F for full screen, N for speaker notes.

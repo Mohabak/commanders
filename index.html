@@ -176,7 +176,7 @@ pre.code.squeeze { letter-spacing: -0.6px; }
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="team" data-note="Mazen: The project sheet has 8 requirements. We split them like this. I did the parser and the built-in commands cd and exit. Ali did pipes and the ; and &amp;&amp; connectors. Robier did running one command and redirection. Khaled did the prompt and the loop, and connected everyone&#x27;s code. Mohab did the GUI window and the test screenshots. You will hear from each of us in this order." data-transition="fade">
+<section id="team" data-note="Mazen: The project sheet has 8 requirements. We split them like this. I did the parser. Ali did pipes and the ; and &amp;&amp; connectors. Robier did running one command, redirection and cd. Khaled did the prompt and the loop, and connected everyone&#x27;s code. Mohab did the GUI window, exit, and the test screenshots. You will hear from each of us in this order." data-transition="fade">
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <p class="who">Presented by Mazen</p>
 <p class="eyebrow in" style="--i:0">The team</p>
@@ -184,11 +184,11 @@ pre.code.squeeze { letter-spacing: -0.6px; }
 <div class="in" style="--i:2; margin-top:40px;">
 <table class="t" style="font-size:26px;">
 <tr><th style="width:13%">Name</th><th style="width:33%">Part</th><th style="width:16%">Requirements</th><th style="width:38%">Code</th></tr>
-<tr><td><b>Mazen</b></td><td>Parser, cd and exit</td><td>4 + parsing</td><td><span class="tl">Tokenization(), SyntaxValidation(), RedirectionParsing()</span></td></tr>
+<tr><td><b>Mazen</b></td><td>Parser</td><td>Parsing</td><td><span class="tl">Tokenization(), SyntaxValidation(), RedirectionParsing()</span></td></tr>
 <tr><td><b>Ali</b></td><td>Pipes, ; and &amp;&amp;</td><td>5, 7</td><td><span class="tl">execute_pipeline(), execute_multiple()</span></td></tr>
-<tr><td><b>Robier</b></td><td>Single commands, redirection</td><td>3, 6</td><td><span class="tl">ExecuteCommand(), OutputRedirection(), ChangeDir()</span></td></tr>
+<tr><td><b>Robier</b></td><td>Single commands, redirection, cd</td><td>3, 6, 4 (cd)</td><td><span class="tl">ExecuteCommand(), OutputRedirection(), ChangeDir()</span></td></tr>
 <tr><td><b>Khaled</b></td><td>Prompt, loop, connecting everyone’s parts</td><td>1, 2</td><td><span class="tl">get_prompt(), run_line()</span></td></tr>
-<tr><td><b>Mohab</b></td><td>The GUI window and the test screenshots</td><td>8</td><td><span class="tl">script.py: the window, run_command()</span></td></tr>
+<tr><td><b>Mohab</b></td><td>The GUI window, exit, test screenshots</td><td>8, 4 (exit)</td><td><span class="tl">script.py: the window, run_command()</span></td></tr>
 </table>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
@@ -211,16 +211,16 @@ pre.code.squeeze { letter-spacing: -0.6px; }
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="p2" data-note="Mazen: My part is the parser, which turns the text you type into commands, and requirement 4: cd and exit." data-transition="fade">
+<section id="p2" data-note="Mazen: My part is the parser, which turns the text you type into commands." data-transition="fade">
 <svg class="backdrop" xmlns="http://www.w3.org/2000/svg" width="960" height="1080" viewBox="0 0 960 1080" data-alt="decorative"><defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0D0A1A" stop-opacity="1"/><stop offset="0.35" stop-color="#0D0A1A" stop-opacity="0"/></linearGradient><radialGradient id="glow" cx="0.52" cy="0.44" r="0.35"><stop offset="0" stop-color="#5B3FD6" stop-opacity="0.45"/><stop offset="1" stop-color="#5B3FD6" stop-opacity="0"/></radialGradient></defs><rect width="960" height="1080" fill="url(#glow)"/><rect x="60.0" y="20.0" width="880.0" height="900.0" fill="none" stroke="#B39DFF" stroke-opacity="0.83" stroke-width="3.0"/><rect x="174.4" y="137.0" width="651.2" height="666.0" fill="none" stroke="#B39DFF" stroke-opacity="0.69" stroke-width="2.2"/><rect x="259.1" y="223.6" width="481.9" height="492.8" fill="none" stroke="#B39DFF" stroke-opacity="0.58" stroke-width="1.6"/><rect x="321.7" y="287.6" width="356.6" height="364.7" fill="none" stroke="#B39DFF" stroke-opacity="0.49" stroke-width="1.2"/><rect x="368.1" y="335.1" width="263.9" height="269.9" fill="none" stroke="#B39DFF" stroke-opacity="0.42" stroke-width="1.0"/><rect x="402.4" y="370.1" width="195.3" height="199.7" fill="none" stroke="#B39DFF" stroke-opacity="0.36" stroke-width="1.0"/><rect x="427.7" y="396.1" width="144.5" height="147.8" fill="none" stroke="#B39DFF" stroke-opacity="0.31" stroke-width="1.0"/><rect x="446.5" y="415.3" width="106.9" height="109.4" fill="none" stroke="#B39DFF" stroke-opacity="0.27" stroke-width="1.0"/><rect x="460.4" y="429.5" width="79.1" height="80.9" fill="none" stroke="#B39DFF" stroke-opacity="0.23" stroke-width="1.0"/><rect x="470.7" y="440.1" width="58.6" height="59.9" fill="none" stroke="#B39DFF" stroke-opacity="0.21" stroke-width="1.0"/><rect x="478.3" y="447.8" width="43.3" height="44.3" fill="none" stroke="#B39DFF" stroke-opacity="0.18" stroke-width="1.0"/><line x1="60" y1="20" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="940" y1="20" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="60" y1="920" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="940" y1="920" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="-220" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.10" stroke-width="2"/><line x1="-100" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="20" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="140" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.12" stroke-width="2"/><line x1="260" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="380" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="500" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.14" stroke-width="2"/><line x1="620" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="740" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="860" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.12" stroke-width="2"/><line x1="980" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="1100" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="1220" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.10" stroke-width="2"/><rect x="429.0" y="710.5" width="34" height="27.2" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="519.0" y="600.5" width="22" height="17.6" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="493.0" y="541.4" width="14" height="11.2" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="621.0" y="790.0" width="46" height="36.8" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="444.0" y="576.0" width="16" height="12.8" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect width="960" height="1080" fill="url(#fade)"/></svg>
 
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <div style="width:900px; display:flex; flex-direction:column; margin-top:120px;">
 <p class="part in" style="--i:0">PART 01 / 05</p>
 <h2 class="in" style="--i:1; font-size:96px;">From text to commands</h2>
-<p class="lede in" style="--i:2">How a typed line becomes words, operators and commands, and why cd and exit never leave the shell.</p>
+<p class="lede in" style="--i:2">How a typed line becomes words, operators and commands.</p>
 <p class="presenter in" style="--i:3">Presented by <b>Mazen</b></p>
-<div class="in" style="--i:4; display:flex; margin-top:32px;"><p class="pill">Requirement 4 · parsing</p></div>
+<div class="in" style="--i:4; display:flex; margin-top:32px;"><p class="pill">Parsing</p></div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
@@ -350,7 +350,7 @@ pre.code.squeeze { letter-spacing: -0.6px; }
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="m-red-code" data-note="Mazen: This is RedirectionParsing. We walk over the tokens. If the token is a redirection, we take it together with the next token, the file name, as one REDIRECTION item, and skip two tokens. If it is a separator, the current command is finished, so we save it with that connector and start a new empty command. Any other token is a word of the current command. At the end, the last command is saved with None." class="codeslide" data-transition="fade">
+<section id="m-red-code" data-note="Mazen: This is RedirectionParsing. We walk over the tokens. If the token is a redirection, we take it together with the next token, the file name, as one REDIRECTION item, and skip two tokens. If it is a separator, the current command is finished, so we save it with that connector and start a new empty command. Any other token is a word of the current command. At the end, the last command is saved with None. This list is what Ali&#x27;s code receives. Now Ali will explain pipes and the ; and &amp;&amp; connectors." class="codeslide" data-transition="fade">
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <p class="who">Presented by Mazen</p>
 <p class="eyebrow in" style="--i:0">Part 01 · Parsing, step 3 · the code</p>
@@ -378,29 +378,6 @@ pre.code.squeeze { letter-spacing: -0.6px; }
 <div class="note"><h3>Separator</h3><p>The current command is finished: save it with this connector and start a new one.</p></div>
 <div class="note"><h3>Last command</h3><p>Saved with None, because nothing comes after it.</p></div>
 </div>
-</div>
-<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
-</section>
-<section id="m-builtins" data-note="Mazen: Requirement 4 says cd and exit must run inside the shell, not in a child. The reason: every process has its own current folder. If a child process changed folder, only the child would move, and it would end right after. So cd calls os.chdir in the shell itself, before any fork. The tilde becomes the home folder, and cd with no folder goes home. If the folder does not exist, the message shows in red and cd returns 1, so &amp;&amp; stops. exit is checked in run_line before parsing. Now Ali will explain pipes and the ; and &amp;&amp; connectors." data-transition="fade">
-<p class="brand">THE <span class="hl">COMMANDERS</span></p>
-<p class="who">Presented by Mazen</p>
-<p class="eyebrow in" style="--i:0">Part 01 · Requirement 4</p>
-<h2 class="in" style="--i:1">cd and exit stay inside the shell</h2>
-<div class="cols" style="margin-top:40px;">
-<div class="notes in" style="--i:2">
-<div class="note"><h3>Why</h3><p>A child process has its own current folder. If a child ran cd, the change would end with the child, and the shell would not move.</p></div>
-<div class="note"><h3>cd</h3><p>Runs os.chdir() in the shell itself, in ChangeDir(). ~ becomes your home folder; no folder means HOME.</p></div>
-<div class="note"><h3>cd fails</h3><p>The message goes to the error file (red), and it returns 1, so &amp;&amp; stops.</p></div>
-<div class="note"><h3>exit</h3><p>Checked in run_line() before anything is parsed. It returns False and the window closes.</p></div>
-</div>
-<div class="in" style="--i:3"><pre class="code">if tokens[0][1] == 'cd':
-    try:
-        path = tokens[1][1]
-    except IndexError:
-        path = None
-    if path is not None:
-        path = os.path.expanduser(path)
-    return ChangeDir(path, err_fd)</pre></div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
@@ -526,16 +503,16 @@ pre.code.squeeze { letter-spacing: -0.6px; }
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="p3" data-note="Robier: My part is requirements 3 and 6: running a command in a child process, and redirection." data-transition="fade">
+<section id="p3" data-note="Robier: My part is requirements 3 and 6, running a command in a child process and redirection, and the cd command from requirement 4." data-transition="fade">
 <svg class="backdrop" xmlns="http://www.w3.org/2000/svg" width="960" height="1080" viewBox="0 0 960 1080" data-alt="decorative"><defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0D0A1A" stop-opacity="1"/><stop offset="0.35" stop-color="#0D0A1A" stop-opacity="0"/></linearGradient><radialGradient id="glow" cx="0.52" cy="0.44" r="0.35"><stop offset="0" stop-color="#5B3FD6" stop-opacity="0.45"/><stop offset="1" stop-color="#5B3FD6" stop-opacity="0"/></radialGradient></defs><rect width="960" height="1080" fill="url(#glow)"/><rect x="60.0" y="20.0" width="880.0" height="900.0" fill="none" stroke="#B39DFF" stroke-opacity="0.83" stroke-width="3.0"/><rect x="174.4" y="137.0" width="651.2" height="666.0" fill="none" stroke="#B39DFF" stroke-opacity="0.69" stroke-width="2.2"/><rect x="259.1" y="223.6" width="481.9" height="492.8" fill="none" stroke="#B39DFF" stroke-opacity="0.58" stroke-width="1.6"/><rect x="321.7" y="287.6" width="356.6" height="364.7" fill="none" stroke="#B39DFF" stroke-opacity="0.49" stroke-width="1.2"/><rect x="368.1" y="335.1" width="263.9" height="269.9" fill="none" stroke="#B39DFF" stroke-opacity="0.42" stroke-width="1.0"/><rect x="402.4" y="370.1" width="195.3" height="199.7" fill="none" stroke="#B39DFF" stroke-opacity="0.36" stroke-width="1.0"/><rect x="427.7" y="396.1" width="144.5" height="147.8" fill="none" stroke="#B39DFF" stroke-opacity="0.31" stroke-width="1.0"/><rect x="446.5" y="415.3" width="106.9" height="109.4" fill="none" stroke="#B39DFF" stroke-opacity="0.27" stroke-width="1.0"/><rect x="460.4" y="429.5" width="79.1" height="80.9" fill="none" stroke="#B39DFF" stroke-opacity="0.23" stroke-width="1.0"/><rect x="470.7" y="440.1" width="58.6" height="59.9" fill="none" stroke="#B39DFF" stroke-opacity="0.21" stroke-width="1.0"/><rect x="478.3" y="447.8" width="43.3" height="44.3" fill="none" stroke="#B39DFF" stroke-opacity="0.18" stroke-width="1.0"/><line x1="60" y1="20" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="940" y1="20" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="60" y1="920" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="940" y1="920" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="-220" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.10" stroke-width="2"/><line x1="-100" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="20" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="140" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.12" stroke-width="2"/><line x1="260" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="380" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="500" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.14" stroke-width="2"/><line x1="620" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="740" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="860" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.12" stroke-width="2"/><line x1="980" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="1100" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="1220" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.10" stroke-width="2"/><rect x="429.0" y="710.5" width="34" height="27.2" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="519.0" y="600.5" width="22" height="17.6" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="493.0" y="541.4" width="14" height="11.2" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="621.0" y="790.0" width="46" height="36.8" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="444.0" y="576.0" width="16" height="12.8" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect width="960" height="1080" fill="url(#fade)"/></svg>
 
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <div style="width:900px; display:flex; flex-direction:column; margin-top:120px;">
 <p class="part in" style="--i:0">PART 03 / 05</p>
 <h2 class="in" style="--i:1; font-size:96px;">Running one command</h2>
-<p class="lede in" style="--i:2">How the shell starts a program in a child process, and sends its output to a file when asked.</p>
+<p class="lede in" style="--i:2">How the shell starts a program in a child process, sends its output to a file, and changes folder with cd.</p>
 <p class="presenter in" style="--i:3">Presented by <b>Robier</b></p>
-<div class="in" style="--i:4; display:flex; margin-top:32px;"><p class="pill">Requirements 3 · 6</p></div>
+<div class="in" style="--i:4; display:flex; margin-top:32px;"><p class="pill">Requirements 3 · 6 · cd</p></div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
@@ -566,7 +543,7 @@ else:
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="r-redir" data-note="Robier: Requirement 6 is redirection. Inside the child, after the GUI files are plugged in, we go over the redirections. We open the file with os.open: O_TRUNC empties it first for &gt; and 2&gt;, O_APPEND adds to the end for &gt;&gt; and 2&gt;&gt;. Then OutputRedirection uses dup2 to plug the file into 1 for normal output, or 2 for errors. The last dup2 wins, so the file replaces the GUI file. We do it in the child, so only the child&#x27;s output changes, and the shell itself keeps writing to the window. Now Khaled will show the prompt and the loop that ties all our parts together." data-transition="fade">
+<section id="r-redir" data-note="Robier: Requirement 6 is redirection. Inside the child, after the GUI files are plugged in, we go over the redirections. We open the file with os.open: O_TRUNC empties it first for &gt; and 2&gt;, O_APPEND adds to the end for &gt;&gt; and 2&gt;&gt;. Then OutputRedirection uses dup2 to plug the file into 1 for normal output, or 2 for errors. The last dup2 wins, so the file replaces the GUI file. We do it in the child, so only the child&#x27;s output changes, and the shell itself keeps writing to the window. Last, cd, which must not run in a child at all." data-transition="fade">
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <p class="who">Presented by Robier</p>
 <p class="eyebrow in" style="--i:0">Part 03 · Requirement 6</p>
@@ -592,6 +569,38 @@ def OutputRedirection(type, fdout):
 <div class="note"><h3>2&gt; and 2&gt;&gt;</h3><p>The same, for errors (2).</p></div>
 <div class="note"><h3>Why in the child</h3><p>Only the child’s 1 or 2 changes. The shell’s own output still goes to the window.</p></div>
 </div>
+</div>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
+<section id="r-cd" data-note="Robier: cd is special. Every process has its own current folder, so if a child process ran cd, only the child would move, and it ends right after. That is why the cd check comes at the top of ExecuteCommand, before fork. We take the folder name, the tilde becomes the home folder, and ChangeDir calls os.chdir in the shell itself. cd with no folder goes to HOME. If the folder does not exist, the message goes to the error file, so it shows in red, and it returns 1, so &amp;&amp; stops. Now Khaled will show the prompt and the loop that ties all our parts together." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Robier</p>
+<p class="eyebrow in" style="--i:0">Part 03 · Requirement 4 · cd</p>
+<h2 class="in" style="--i:1">cd runs inside the shell</h2>
+
+<div style="display:grid; grid-template-columns:660px 1fr; gap:40px; margin-top:28px; align-items:start;">
+<div class="in" style="--i:2"><p class="codehead">In ExecuteCommand(), before fork()</p><pre class="code sm c13">if tokens[0][1] == 'cd':
+    try:
+        path = tokens[1][1]
+    except IndexError:
+        path = None
+    if path is not None:
+        path = os.path.expanduser(path)
+    return ChangeDir(path, err_fd)</pre></div>
+<div class="in" style="--i:3"><p class="codehead">ChangeDir()</p><pre class="code sm c13">def ChangeDir(Path, err_fd):
+    if Path is None:
+        Path = os.environ.get("HOME")
+    try:
+        os.chdir(Path)
+        return 0
+    except OSError as e:
+        os.write(err_fd, f"cd: {Path}: {e.strerror}\n".encode())
+        return 1</pre></div>
+</div>
+<div class="in" style="--i:4; display:grid; grid-template-columns:1fr 1fr 1fr; gap:40px; margin-top:32px;">
+<div class="note"><h3>Why not a child</h3><p>Each process has its own folder. A child’s cd would end with the child, and the shell would not move.</p></div>
+<div class="note"><h3>~ and no folder</h3><p>~ becomes your home folder; cd alone goes to HOME.</p></div>
+<div class="note"><h3>Fails</h3><p>The message goes to the error file (red) and it returns 1, so &amp;&amp; stops.</p></div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
@@ -655,16 +664,16 @@ def OutputRedirection(type, fdout):
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="p5" data-note="Mohab: My part is requirement 8, the GUI: the window you type into and see the results in." data-transition="fade">
+<section id="p5" data-note="Mohab: My part is requirement 8, the GUI: the window you type into and see the results in, and how exit closes it." data-transition="fade">
 <svg class="backdrop" xmlns="http://www.w3.org/2000/svg" width="960" height="1080" viewBox="0 0 960 1080" data-alt="decorative"><defs><linearGradient id="fade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0D0A1A" stop-opacity="1"/><stop offset="0.35" stop-color="#0D0A1A" stop-opacity="0"/></linearGradient><radialGradient id="glow" cx="0.52" cy="0.44" r="0.35"><stop offset="0" stop-color="#5B3FD6" stop-opacity="0.45"/><stop offset="1" stop-color="#5B3FD6" stop-opacity="0"/></radialGradient></defs><rect width="960" height="1080" fill="url(#glow)"/><rect x="60.0" y="20.0" width="880.0" height="900.0" fill="none" stroke="#B39DFF" stroke-opacity="0.83" stroke-width="3.0"/><rect x="174.4" y="137.0" width="651.2" height="666.0" fill="none" stroke="#B39DFF" stroke-opacity="0.69" stroke-width="2.2"/><rect x="259.1" y="223.6" width="481.9" height="492.8" fill="none" stroke="#B39DFF" stroke-opacity="0.58" stroke-width="1.6"/><rect x="321.7" y="287.6" width="356.6" height="364.7" fill="none" stroke="#B39DFF" stroke-opacity="0.49" stroke-width="1.2"/><rect x="368.1" y="335.1" width="263.9" height="269.9" fill="none" stroke="#B39DFF" stroke-opacity="0.42" stroke-width="1.0"/><rect x="402.4" y="370.1" width="195.3" height="199.7" fill="none" stroke="#B39DFF" stroke-opacity="0.36" stroke-width="1.0"/><rect x="427.7" y="396.1" width="144.5" height="147.8" fill="none" stroke="#B39DFF" stroke-opacity="0.31" stroke-width="1.0"/><rect x="446.5" y="415.3" width="106.9" height="109.4" fill="none" stroke="#B39DFF" stroke-opacity="0.27" stroke-width="1.0"/><rect x="460.4" y="429.5" width="79.1" height="80.9" fill="none" stroke="#B39DFF" stroke-opacity="0.23" stroke-width="1.0"/><rect x="470.7" y="440.1" width="58.6" height="59.9" fill="none" stroke="#B39DFF" stroke-opacity="0.21" stroke-width="1.0"/><rect x="478.3" y="447.8" width="43.3" height="44.3" fill="none" stroke="#B39DFF" stroke-opacity="0.18" stroke-width="1.0"/><line x1="60" y1="20" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="940" y1="20" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="60" y1="920" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="940" y1="920" x2="500" y2="470" stroke="#B39DFF" stroke-opacity="0.35" stroke-width="2"/><line x1="-220" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.10" stroke-width="2"/><line x1="-100" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="20" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="140" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.12" stroke-width="2"/><line x1="260" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="380" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="500" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.14" stroke-width="2"/><line x1="620" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="740" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.13" stroke-width="2"/><line x1="860" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.12" stroke-width="2"/><line x1="980" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="1100" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.11" stroke-width="2"/><line x1="1220" y1="1080" x2="500" y2="470" stroke="#5FE0C8" stroke-opacity="0.10" stroke-width="2"/><rect x="429.0" y="710.5" width="34" height="27.2" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="519.0" y="600.5" width="22" height="17.6" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="493.0" y="541.4" width="14" height="11.2" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="621.0" y="790.0" width="46" height="36.8" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect x="444.0" y="576.0" width="16" height="12.8" rx="3" fill="#5FE0C8" fill-opacity="0.55" stroke="#BFF5EA" stroke-opacity="0.8" stroke-width="1.5"/><rect width="960" height="1080" fill="url(#fade)"/></svg>
 
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <div style="width:900px; display:flex; flex-direction:column; margin-top:120px;">
 <p class="part in" style="--i:0">PART 05 / 05</p>
 <h2 class="in" style="--i:1; font-size:96px;">The window</h2>
-<p class="lede in" style="--i:2">How the shell gets a real window: an output area, a prompt, an input line, and errors in red.</p>
+<p class="lede in" style="--i:2">How the shell gets a real window, shows errors in red, and closes on exit.</p>
 <p class="presenter in" style="--i:3">Presented by <b>Mohab</b></p>
-<div class="in" style="--i:4; display:flex; margin-top:32px;"><p class="pill">Requirement 8</p></div>
+<div class="in" style="--i:4; display:flex; margin-top:32px;"><p class="pill">Requirements 8 · exit</p></div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
@@ -707,7 +716,7 @@ window.mainloop()</pre></div>
 <p class="small in" style="--i:3; margin-top:24px;">The output area is packed first, so it takes the top. The label and the entry are packed <span class="tl">side="left"</span> in what is left: the bottom line.</p>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="mo-capture" data-note="Mohab: A program like ls can&#x27;t write into a tkinter window directly. It can only write to file numbers: 1 for output and 2 for errors. So before running the line, I open three files: /dev/null as an empty input, and two temporary files for output and errors. I pass their numbers to run_line, and every child plugs them into 0, 1 and 2. When run_line finishes, I go back to the start of each file with seek(0), read them, and insert the output in white and the errors in red. Then if run_line returned False, the window closes; otherwise the prompt is updated. Now let&#x27;s see the five tests running." data-transition="fade">
+<section id="mo-capture" data-note="Mohab: A program like ls can&#x27;t write into a tkinter window directly. It can only write to file numbers: 1 for output and 2 for errors. So before running the line, I open three files: /dev/null as an empty input, and two temporary files for output and errors. I pass their numbers to run_line, and every child plugs them into 0, 1 and 2. When run_line finishes, I go back to the start of each file with seek(0), read them, and insert the output in white and the errors in red. Then if run_line returned False, the window closes; otherwise the prompt is updated. Next, the whole run_command function." data-transition="fade">
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <p class="who">Presented by Mohab</p>
 <p class="eyebrow in" style="--i:0">Part 05 · Requirement 8</p>
@@ -726,7 +735,7 @@ window.mainloop()</pre></div>
     output.insert("end", err.read().decode(errors="replace"), "error")</pre></div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
-<section id="mo-run-code" data-note="Mohab: This is run_command, which runs every time you press Enter. First we unlock the output area so we can write in it. We read the line, clear the input, and show the prompt and the line in white. Then we open the three files and call run_line. When it returns, we read the output and the errors back and insert them, errors in red. We lock the output again and scroll to the end. If run_line returned False, which means exit, we close the window. Otherwise we update the prompt, because cd may have changed the folder." class="codeslide" data-transition="fade">
+<section id="mo-run-code" data-note="Mohab: This is run_command, which runs every time you press Enter. First we unlock the output area so we can write in it. We read the line, clear the input, and show the prompt and the line in white. Then we open the three files and call run_line. When it returns, we read the output and the errors back and insert them, errors in red. We lock the output again and scroll to the end. If run_line returned False, which means exit, we close the window. Otherwise we update the prompt, because cd may have changed the folder. Next, exit." class="codeslide" data-transition="fade">
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <p class="who">Presented by Mohab</p>
 <p class="eyebrow in" style="--i:0">Part 05 · Requirement 8 · the code</p>
@@ -757,6 +766,26 @@ window.mainloop()</pre></div>
 <div class="note"><h3>Run</h3><p>run_line() with the three files.</p></div>
 <div class="note"><h3>Show</h3><p>Answers white, errors red.</p></div>
 <div class="note"><h3>Finish</h3><p>Lock, scroll down, then close or update the prompt.</p></div>
+</div>
+</div>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
+<section id="mo-exit" data-note="Mohab: exit, like cd, must not run in a child: if a child ran exit, only the child would end and the shell would keep going. So run_line checks for exit first, before parsing, and returns False. In my run_command, keep_going holds what run_line returned. If it is False, window.destroy closes the window, which also ends mainloop, so the program ends. Otherwise we just update the prompt. Now let&#x27;s see the five tests running." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Mohab</p>
+<p class="eyebrow in" style="--i:0">Part 05 · Requirement 4 · exit</p>
+<h2 class="in" style="--i:1">exit closes the shell</h2>
+
+<div style="display:grid; grid-template-columns:1240px 1fr; gap:40px; margin-top:28px; align-items:start;">
+<div class="in" style="--i:2"><p class="codehead">Main.py · run_line()</p><pre class="code sm c13">    if line.strip() == "exit":
+        return False</pre><p class="codehead" style="margin-top:22px;">script.py · run_command()</p><pre class="code sm c13">        keep_going = run_line(line, nothing.fileno(), out.fileno(), err.fileno())</pre><pre class="code sm c13" style="margin-top:14px;">    if not keep_going:
+        window.destroy()
+    else:
+        prompt.config(text=get_prompt())</pre></div>
+<div class="notes in" style="--i:3">
+<div class="note"><h3>Why not a child</h3><p>If a child ran exit, only the child would end. The shell has to end itself.</p></div>
+<div class="note"><h3>No fork</h3><p>exit is checked before parsing, so nothing runs.</p></div>
+<div class="note"><h3>Close</h3><p>run_line() returns False, and window.destroy() closes the window.</p></div>
 </div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
