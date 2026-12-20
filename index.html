@@ -153,6 +153,12 @@ x-connector.fc { width: 40px; color: var(--accent); border-width: 3px; align-sel
 .row .rd { color: var(--red); }
 .rows.tightrows .row { padding: 14px 0; }
 
+/* code slides */
+.codeslide h2 { font-size: 56px; }
+pre.code.c13 { line-height: 1.3; padding: 24px 32px; }
+pre.code.squeeze { letter-spacing: -0.6px; }
+.codehead { margin: 0 0 10px; font-size: 26px; font-weight: 600; color: var(--accent); }
+
 </style>
 </head>
 <body class="show-ui">
@@ -236,6 +242,42 @@ x-connector.fc { width: 40px; color: var(--accent); border-width: 3px; align-sel
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
+<section id="m-tok-code" data-note="Mazen: This is the code of Tokenization. On the left, quotes: when we see a quote, we flip in_qoutes. While in_qoutes is True, every character is added to the current word, even spaces, so &quot;^g&quot; stays one word without the quotes. On the right, operators: we try each operator from the list, longest first. If one matches at this position, we first save the word we were building, then save the operator as an OP token, and jump forward by the operator&#x27;s length. After that, a space ends the current word, and any other character is added to it." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Mazen</p>
+<p class="eyebrow in" style="--i:0">Part 01 · Parsing, step 1 · the code</p>
+<h2 class="in" style="--i:1">Tokenization() in our code</h2>
+
+<div class="cols" style="margin-top:28px; gap:40px;">
+<div class="in" style="--i:2"><p class="codehead">Quotes</p><pre class="code sm c13">    while i &lt; n:
+        char = command[i]
+        if char == '"':
+            in_qoutes = not in_qoutes
+            token_started = True
+            i += 1
+            continue
+        if in_qoutes:
+            current += char
+            token_started = True
+            i += 1
+            continue</pre></div>
+<div class="in" style="--i:3"><p class="codehead">Operators</p><pre class="code sm c13">        found_operator = None
+        for op in operators:
+            if command[i:i + len(op)] == op:
+                found_operator = op
+                break
+        if found_operator is not None:
+            if token_started:
+                tokens.append(("WORD", current))
+                current = ""
+                token_started = False
+            tokens.append(("OP", found_operator))
+            i += len(found_operator)
+            continue</pre></div>
+</div>
+<p class="small in" style="--i:4; margin-top:24px;">After this, a space ends the current word, and any other character is added to <span class="tl">current</span>.</p>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
 <section id="m-syntax" data-note="Mazen: The second step is SyntaxValidation. It walks over the tokens and checks two rules. A separator, like the pipe, ; or &amp;&amp;, needs a command before it and after it. A redirection needs a command before it and a file name after it. Here are some examples and the exact messages our shell prints. When there is an error, nothing runs." data-transition="fade">
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <p class="who">Presented by Mazen</p>
@@ -251,6 +293,39 @@ x-connector.fc { width: 40px; color: var(--accent); border-width: 3px; align-sel
 <div class="row"><p class="k mono" style="color:var(--ink);">ls &amp;&amp; &amp;&amp; pwd</p><p class="v rd">Syntax Error: Missing command</p></div>
 </div>
 <p class="small in" style="--i:4; margin-top:20px;">Nothing is forked when there is an error: the message goes to the error file and shows in red.</p>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
+<section id="m-syn-code" data-note="Mazen: This is the part of SyntaxValidation that checks operators. It uses two flags. command_found becomes True when we see a command word, and a separator sets it back to False, because the next part needs its own command. expecting_filename becomes True after a redirection, so the next word is read as the file name. For a redirection we check: is there a command before it, and is the next token a word? For a separator we check: is there a command before it? At the end of the line, the same two flags catch a line that ends with an operator." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Mazen</p>
+<p class="eyebrow in" style="--i:0">Part 01 · Parsing, step 2 · the code</p>
+<h2 class="in" style="--i:1">SyntaxValidation() in our code</h2>
+
+<div style="display:grid; grid-template-columns:1100px 1fr; gap:48px; margin-top:28px; align-items:start;">
+<div class="in" style="--i:2"><pre class="code sm c13">        elif kind == "OP":
+            if value in redirections:
+                if expecting_filename:
+                    return "Syntax Error: Missing filename"
+                if not command_found:
+                    return "Syntax Error: Redirection without command"
+                if i + 1 &gt;= len(tokens):
+                    return "Syntax Error: Missing filename"
+                next_kind, next_value = tokens[i + 1]
+                if next_kind != "WORD":
+                    return "Syntax Error: Invalid redirection filename"
+                expecting_filename = True
+            elif value in separators:
+                if expecting_filename:
+                    return "Syntax Error: Missing filename"
+                if not command_found:
+                    return "Syntax Error: Missing command"
+                command_found = False</pre></div>
+<div class="notes in" style="--i:3">
+<div class="note"><h3>command_found</h3><p>True once a command word is seen. A separator sets it back to False.</p></div>
+<div class="note"><h3>expecting_filename</h3><p>True right after a redirection: the next word is the file name, not a command.</p></div>
+<div class="note"><h3>At the end</h3><p>Ending with a separator or a redirection is also an error.</p></div>
+</div>
+</div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
 <section id="m-parse" data-note="Mazen: The third step is RedirectionParsing. It turns the token list into a list of commands. Each command is paired with the connector that comes after it, so the runner knows what to do next. A redirection operator and its file name become one item, and they stay with the command they belong to. This list is what Ali&#x27;s code receives." data-transition="fade">
@@ -271,6 +346,37 @@ x-connector.fc { width: 40px; color: var(--accent); border-width: 3px; align-sel
 <div class="note"><h3>One pair per command</h3><p>Each command comes with the connector after it: ; or &amp;&amp; or |, or None at the end.</p></div>
 <div class="note"><h3>Redirections</h3><p>The operator and its file become one item that stays with its command.</p></div>
 <div class="note"><h3>Next</h3><p>This list goes to Ali’s execute_multiple().</p></div>
+</div>
+</div>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
+<section id="m-red-code" data-note="Mazen: This is RedirectionParsing. We walk over the tokens. If the token is a redirection, we take it together with the next token, the file name, as one REDIRECTION item, and skip two tokens. If it is a separator, the current command is finished, so we save it with that connector and start a new empty command. Any other token is a word of the current command. At the end, the last command is saved with None." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Mazen</p>
+<p class="eyebrow in" style="--i:0">Part 01 · Parsing, step 3 · the code</p>
+<h2 class="in" style="--i:1">RedirectionParsing() in our code</h2>
+
+<div style="display:grid; grid-template-columns:1120px 1fr; gap:48px; margin-top:28px; align-items:start;">
+<div class="in" style="--i:2"><pre class="code sm c13">    while i &lt; len(tokens):
+        kind, value = tokens[i]
+        if kind == "OP" and value in ["&gt;","1&gt;","2&gt;", "&gt;&gt;", "1&gt;&gt;", "2&gt;&gt;"]:
+            filename = tokens[i + 1][1]
+            current_command.append(("REDIRECTION", value, filename))
+            i += 2
+            continue
+        elif kind == "OP" and value in [";", "&amp;&amp;", "|"]:
+            commands.append((current_command, value))
+            current_command = []
+        else:
+            current_command.append((kind, value))
+        i += 1
+    if current_command:
+        commands.append((current_command, None))
+    return commands</pre></div>
+<div class="notes in" style="--i:3">
+<div class="note"><h3>Redirection</h3><p>Take the operator and the next token (the file) as one item. Skip 2 tokens.</p></div>
+<div class="note"><h3>Separator</h3><p>The current command is finished: save it with this connector and start a new one.</p></div>
+<div class="note"><h3>Last command</h3><p>Saved with None, because nothing comes after it.</p></div>
 </div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
@@ -326,6 +432,68 @@ x-connector.fc { width: 40px; color: var(--accent); border-width: 3px; align-sel
 <div class="row"><p class="k">A pipe each</p><p class="v">Every command except the last gets a new pipe.</p></div>
 <div class="row"><p class="k">Closing</p><p class="v">After each fork the parent closes its copies of the ends, so the reader gets end-of-file and stops.</p></div>
 <div class="row"><p class="k">Waiting</p><p class="v">waitpid() for every child. The last command’s exit status is returned for ; and &amp;&amp;.</p></div>
+</div>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
+<section id="a-pipe-code1" data-note="Ali: This is the first half of execute_pipeline. For each command in the pipe, if it is not the last one, we create a new pipe with os.pipe, which gives a read end and a write end. Then there are four cases. A middle command has a pipe before it and after it. The last command reads from previous_read, the pipe of the command before it. The first command writes into write_fd. A command alone has no pipe, so it uses the GUI&#x27;s files." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Ali</p>
+<p class="eyebrow in" style="--i:0">Part 02 · Requirement 5 · the code</p>
+<h2 class="in" style="--i:1">execute_pipeline(): start each command</h2>
+
+<div style="display:grid; grid-template-columns:1200px 1fr; gap:40px; margin-top:28px; align-items:start;">
+<div class="in" style="--i:2"><pre class="code sm c13">    for i in range(len(pipeline)):
+        tokens = pipeline[i]
+        read_fd=None
+        write_fd=None
+        if(i&lt;len(pipeline)-1):
+            read_fd,write_fd=os.pipe()
+        if previous_read is not None and write_fd is not None:
+            saved_stdin =os.dup(0)
+            os.dup2(previous_read,0)
+            ExecuteCommand(tokens,pids,err_fd,write_fd,"w",)
+            os.dup2(saved_stdin,0)
+            os.close(saved_stdin)
+        elif previous_read is not None:
+            ExecuteCommand(tokens,pids,in_fd,out_fd,err_fd,previous_read,"r",)
+        elif write_fd is not None:
+            ExecuteCommand(tokens,pids,in_fd,out_fd,err_fd,write_fd,"w")
+        else:
+            ExecuteCommand(tokens,pids,in_fd,out_fd,err_fd,None,None)</pre></div>
+<div class="notes in" style="--i:3">
+<div class="note"><h3>New pipe</h3><p>Every command but the last gets one.</p></div>
+<div class="note"><h3>Middle</h3><p>Pipe before and after.</p></div>
+<div class="note"><h3>Last</h3><p>Reads from previous_read.</p></div>
+<div class="note"><h3>First</h3><p>Writes into write_fd.</p></div>
+<div class="note"><h3>Alone</h3><p>No pipe at all.</p></div>
+</div>
+</div>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
+<section id="a-pipe-code2" data-note="Ali: This is the second half. After starting each command, the parent closes its copies of the pipe ends. This matters: if a write end stays open anywhere, the next command never gets end-of-file and waits forever. Then the read end of this pipe becomes previous_read, so the next command reads from it. When all commands are started, we wait for every child with waitpid, and we return the exit status of the last one. execute_multiple uses that status for &amp;&amp; and ;." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Ali</p>
+<p class="eyebrow in" style="--i:0">Part 02 · Requirement 5 · the code</p>
+<h2 class="in" style="--i:1">execute_pipeline(): close and wait</h2>
+
+<div style="display:grid; grid-template-columns:1000px 1fr; gap:48px; margin-top:28px; align-items:start;">
+<div class="in" style="--i:2"><pre class="code sm c13">        if previous_read is not None:
+            os.close(previous_read)
+        if write_fd is not None:
+            os.close(write_fd)
+        previous_read=read_fd
+    last_status = 0
+    for pid in pids:
+        result = os.waitpid(pid, 0)
+        status = result[1]
+        if pid == pids[-1]:
+            last_status = os.waitstatus_to_exitcode(status)
+    return last_status</pre></div>
+<div class="notes in" style="--i:3">
+<div class="note"><h3>Close</h3><p>The parent closes its copies of the ends after each fork, so the reader gets end-of-file.</p></div>
+<div class="note"><h3>Hand over</h3><p>This command’s read end becomes previous_read for the next command.</p></div>
+<div class="note"><h3>Wait</h3><p>waitpid() for every child; keep the exit status of the last one.</p></div>
+</div>
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
@@ -516,6 +684,29 @@ def OutputRedirection(type, fdout):
 </div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
+<section id="mo-gui-code" data-note="Mohab: This is the code that builds the window. tk.Tk makes the window. ScrolledText is the output area: dark background, white text, and two tags, one white for the prompt and one red for errors. state disabled makes it read-only. pack with fill both and expand True lets it grow with the window. Because it is packed first, it takes the top, and the Label with the prompt and the Entry are packed side by side on the bottom line. bind connects the Enter key to run_command, and mainloop keeps the window open and waiting." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Mohab</p>
+<p class="eyebrow in" style="--i:0">Part 05 · Requirement 8 · the code</p>
+<h2 class="in" style="--i:1">Building the window</h2>
+
+<div class="in" style="--i:2; margin-top:28px;"><pre class="code sm c13 squeeze">window = tk.Tk()
+window.title('Simple Shell')
+output = ScrolledText(window, width = 100, height = 30, font=("Courier", 12, "bold"), fg="white", bg="#1e1e1e")
+output.pack(fill = 'both', expand = True)
+output.tag_config("prompt", foreground="white")
+output.tag_config("error", foreground="red")
+output.config(state="disabled")
+prompt = tk.Label(window, text = get_prompt(), font=("Courier", 12, "bold"), fg = "white", bg="#1e1e1e")
+prompt.pack(side = "left")
+entry = tk.Entry(window, font=("Courier", 12, "bold"), fg="white", bg="#1e1e1e")
+entry.pack(side = "left", fill = "x", expand = True)
+entry.focus()
+entry.bind('&lt;Return&gt;',run_command)
+window.mainloop()</pre></div>
+<p class="small in" style="--i:3; margin-top:24px;">The output area is packed first, so it takes the top. The label and the entry are packed <span class="tl">side="left"</span> in what is left: the bottom line.</p>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
 <section id="mo-capture" data-note="Mohab: A program like ls can&#x27;t write into a tkinter window directly. It can only write to file numbers: 1 for output and 2 for errors. So before running the line, I open three files: /dev/null as an empty input, and two temporary files for output and errors. I pass their numbers to run_line, and every child plugs them into 0, 1 and 2. When run_line finishes, I go back to the start of each file with seek(0), read them, and insert the output in white and the errors in red. Then if run_line returned False, the window closes; otherwise the prompt is updated. Now let&#x27;s see the five tests running." data-transition="fade">
 <p class="brand">THE <span class="hl">COMMANDERS</span></p>
 <p class="who">Presented by Mohab</p>
@@ -533,6 +724,41 @@ def OutputRedirection(type, fdout):
     err.seek(0)
     output.insert("end", out.read().decode(errors="replace"))
     output.insert("end", err.read().decode(errors="replace"), "error")</pre></div>
+<div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
+</section>
+<section id="mo-run-code" data-note="Mohab: This is run_command, which runs every time you press Enter. First we unlock the output area so we can write in it. We read the line, clear the input, and show the prompt and the line in white. Then we open the three files and call run_line. When it returns, we read the output and the errors back and insert them, errors in red. We lock the output again and scroll to the end. If run_line returned False, which means exit, we close the window. Otherwise we update the prompt, because cd may have changed the folder." class="codeslide" data-transition="fade">
+<p class="brand">THE <span class="hl">COMMANDERS</span></p>
+<p class="who">Presented by Mohab</p>
+<p class="eyebrow in" style="--i:0">Part 05 · Requirement 8 · the code</p>
+<h2 class="in" style="--i:1">run_command(): what Enter does</h2>
+
+<div style="display:grid; grid-template-columns:1240px 1fr; gap:40px; margin-top:28px; align-items:start;">
+<div class="in" style="--i:2"><pre class="code sm c13">def run_command(event):
+    output.config(state="normal")
+    line = entry.get()
+    entry.delete(0, 'end')
+    output.insert('end', get_prompt() + line + "\n", "prompt")
+    with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err, \
+            open(os.devnull) as nothing:
+        keep_going = run_line(line, nothing.fileno(), out.fileno(), err.fileno())
+        out.seek(0)
+        err.seek(0)
+        output.insert("end", out.read().decode(errors="replace"))
+        output.insert("end", err.read().decode(errors="replace"), "error")
+    output.config(state="disabled")
+    output.see("end")
+    if not keep_going:
+        window.destroy()
+    else:
+        prompt.config(text=get_prompt())</pre></div>
+<div class="notes in" style="--i:3">
+<div class="note"><h3>Unlock</h3><p>state normal, so we can write.</p></div>
+<div class="note"><h3>Echo</h3><p>Show the prompt and the line in white.</p></div>
+<div class="note"><h3>Run</h3><p>run_line() with the three files.</p></div>
+<div class="note"><h3>Show</h3><p>Answers white, errors red.</p></div>
+<div class="note"><h3>Finish</h3><p>Lock, scroll down, then close or update the prompt.</p></div>
+</div>
+</div>
 <div class="foot"><p class="pg"></p><p class="tag">SimpleShell · Operating Systems</p></div>
 </section>
 <section id="demo-a" data-note="Mohab: Test 1, ls -l /home, lists the folders. I also typed two wrong folders: one for ls, where the error comes from the child, and one for cd, where the error comes from the shell itself. Both are red. Test 2: touch creates an empty file, so cat prints nothing, which is correct. When we write text into it first with echo, cat prints it. Test 3 is a pipe: cat sends the password file into grep, which keeps only the lines that start with g." data-transition="fade">
